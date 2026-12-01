@@ -1,0 +1,2 @@
+# Machine specific settings of docker-compose.yml, e.g. EXTRA_CA_CERTS_DIR
+.env

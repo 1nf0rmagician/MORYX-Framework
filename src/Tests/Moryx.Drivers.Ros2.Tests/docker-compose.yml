@@ -1,0 +1,19 @@
+services:
+  ros2:
+    build:
+      context: .
+      additional_contexts:
+        # Folder with additional CA certificates (*.crt) trusted in the container,
+        # e.g. EXTRA_CA_CERTS_DIR=/usr/local/share/ca-certificates behind a TLS inspecting proxy
+        certs: ${EXTRA_CA_CERTS_DIR:-./certs}
+    image: moryx-ros2-test:jazzy
+    container_name: ros2-test
+    network_mode: host
+    command: sleep infinity
+    volumes:
+      # Repository sources, copied to /work by run-integration-tests.sh
+      - ../../..:/repo:ro
+      - nuget-packages:/root/.nuget/packages
+
+volumes:
+  nuget-packages:

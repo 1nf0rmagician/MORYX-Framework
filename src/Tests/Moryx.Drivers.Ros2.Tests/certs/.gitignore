@@ -1,0 +1,3 @@
+# Place additional CA certificates (*.crt) here, they must not be committed
+*
+!.gitignore
